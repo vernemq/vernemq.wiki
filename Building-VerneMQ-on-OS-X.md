@@ -1,0 +1,1 @@
+Collecting procedures for building VerneMQ on different versions of OS X
