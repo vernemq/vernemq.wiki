@@ -52,9 +52,8 @@ Apparently this is not the recommended way to go though. It's recommended that y
 You can create the subdirectory and edit file automatically by the following command:
 ```
 sudo systemctl edit vernemq.service
-cd /etc/systemd/system/vernemq.service.d 
-vernemq.service.d ls
-override.conf
 ```
+This will create the `/etc/systemd/system/vernemq.service.d` directory and an `override.conf` file in it.
+
 
 I am no expert on *systemd* and I welcome any improvements and additional information!
