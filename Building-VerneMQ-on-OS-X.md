@@ -1,4 +1,4 @@
-Collecting procedures for building VerneMQ on different versions of OS X
+### For all the OSX versions
 
 If you haven't done so, install Xcode Command Line Tools (`xcode-select --install`) and [Homebrew](http://brew.sh/). Then:
 
@@ -7,8 +7,23 @@ brew install openssl
 brew link openssl
 ```
 
-  When running Mojave or higher (10.14+) you will also [need to install the additional SDK headers](https://developer.apple.com/documentation/xcode_release_notes/xcode_10_release_notes#3035624):
+### Collecting procedures for building VerneMQ on different versions of OS X
+
+**10.14+**
+
+When running Mojave or higher (10.14+) you will encounter issues compiling the **leveldb** package due to newer _clang_ not having all the required headers. To fix this one can:
+
+1. Verify your clang version with `clang --version`
+1. Log in to https://developer.apple.com/downloads/
+1. Download an earlier version of Xcode CLT (Command Line Tools) [Tested with 9.4.1 and works](https://download.developer.apple.com/Developer_Tools/Command_Line_Tools_macOS_10.13_for_Xcode_9.4.1/Command_Line_Tools_macOS_10.13_for_Xcode_9.4.1.dmg)
+1. Install CLT
+1. Run sudo xcode-select --switch /Library/Developer/CommandLineTools
+1. Verify that clang has been downgraded via `clang --version`
+
+### Compiling
+
+*Note:* For some reason compiling in OSX only works with sudo:
 
 ```sh
-sudo installer -pkg /Library/Developer/CommandLineTools/Packages/macOS_SDK_headers_for_macOS_10.14.pkg -target /
+sudo make rel
 ```
