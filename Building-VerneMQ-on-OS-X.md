@@ -27,3 +27,5 @@ When running Mojave or higher (10.14+) you will encounter issues compiling the *
 ```sh
 sudo make rel
 ```
+
+Alternatively, on the two compilation steps which fail, rerun with `-flat_namespace -undefined suppress`.
