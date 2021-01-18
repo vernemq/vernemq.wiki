@@ -1,3 +1,9 @@
+# Shared Subscriptions
+
+## I don' get messages when subscribing to the shared topic, but it's fine directly
+
+Please check that your client is allowed on the '#' topic in you ACL and not just the real topic as ACL are enforced before the $share 
+
 # Plugins
 
 ## I get a `mandatory chunk of type 'Atom' not found` error when loading a plugin
